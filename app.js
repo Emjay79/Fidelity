@@ -125,7 +125,6 @@
     });
     $("#card-total").textContent = `(${cards.length})`;
     $("#all-count").textContent = cards.length;
-    $("#nav-count").textContent = cards.length;
     empty.hidden = cards.length !== 0;
     noResults.hidden = cards.length === 0 || visible.length !== 0;
   }
@@ -235,7 +234,7 @@
     if (target === dialog) stopCamera();
   }
 
-  document.querySelectorAll("#add-card-top, #add-card-hero, #add-card-empty").forEach((button) => button.addEventListener("click", openAddDialog));
+  document.querySelectorAll("#add-card-top, #add-card-empty").forEach((button) => button.addEventListener("click", openAddDialog));
   document.querySelectorAll("[data-close]").forEach((button) => button.addEventListener("click", () => closeDialog(button.closest("dialog"))));
   document.querySelectorAll("dialog").forEach((element) => element.addEventListener("click", (event) => {
     if (event.target === element) closeDialog(element);
