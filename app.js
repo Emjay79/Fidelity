@@ -27,6 +27,7 @@
   let activeCardId = null;
   let cameraStream = null;
   let toastTimer;
+  let installPrompt = null;
 
   function loadCards() {
     try {
@@ -311,5 +312,32 @@
       $("#search-input").focus();
     }
   });
+  $("#install-app").addEventListener("click", async () => {
+    if (!installPrompt) return;
+    await installPrompt.prompt();
+    const choice = await installPrompt.userChoice;
+    if (choice.outcome === "accepted") showToast("Fidelity è stata installata.");
+    installPrompt = null;
+    $("#install-app").hidden = true;
+  });
+  window.addEventListener("beforeinstallprompt", (event) => {
+    event.preventDefault();
+    installPrompt = event;
+    $("#install-app").hidden = false;
+  });
+  window.addEventListener("appinstalled", () => {
+    installPrompt = null;
+    $("#install-app").hidden = true;
+    showToast("Fidelity è stata installata.");
+  });
+  if ("serviceWorker" in navigator && window.isSecureContext && location.protocol !== "file:") {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./service-worker.js")
+        .catch((error) => {
+          console.error("Impossibile registrare il service worker.", error);
+          showToast("La modalità offline non è disponibile.");
+        });
+    });
+  }
   render();
 })();
