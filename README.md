@@ -1,6 +1,7 @@
 # Tessera
 
 Web app per raccogliere le carte fedeltà in un unico portafoglio digitale.
+Demo WIP: https://emjay79.github.io/Fidelity/
 
 ## Avvio
 
